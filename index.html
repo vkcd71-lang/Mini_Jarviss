@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -587,9 +587,8 @@
           <label id="personaLabel">एआई पर्सोना / AI Persona</label>
           <div class="scroll-row" id="personaRow">
             <button type="button" class="pill-btn" data-persona="default">Default</button>
-            <button type="button" class="pill-btn" data-persona="professional">Professional</button>
             <button type="button" class="pill-btn" data-persona="friendly">Friendly</button>
-            <button type="button" class="pill-btn" data-persona="adaptive">Adaptive</button>
+            <button type="button" class="pill-btn" data-persona="angry">Angry</button>
             <button type="button" class="pill-btn" data-persona="teasing">Teasing</button>
           </div>
         </div>
@@ -597,9 +596,7 @@
         <div class="field">
           <label id="voiceLabel">आवाज़ / Voice</label>
           <div class="scroll-row" id="voiceRow">
-            <button type="button" class="pill-btn" data-voice="male_fast">Male</button>
             <button type="button" class="pill-btn" data-voice="male_soft">Male 2.0</button>
-            <button type="button" class="pill-btn" data-voice="female_soft">Female</button>
             <button type="button" class="pill-btn" data-voice="female_pro">Female 2.0</button>
           </div>
         </div>
@@ -727,9 +724,8 @@
 
     const personaPrompts = {
       default: "Be balanced, clear, and helpful.",
-      professional: "Keep a formal, crisp, and professional tone with structured answers.",
       friendly: "Be warm, casual, supportive, and conversational like a close friend.",
-      adaptive: "Detect the user's mood and energy from their message and adapt your tone naturally.",
+      angry: "Be serious, annoyed, fast, and blunt. Reply immediately in very short, sharp sentences with zero fluff. If the user asks a silly, comedic, or twisted question, snap back with a strict, angry, or equally twisted comeback right away.",
       teasing: "Be witty, playful, and lightly teasing with friendly banter while still answering accurately."
     };
 
@@ -741,7 +737,7 @@
       apiKey: "",
       model: "jarvis-flash",
       persona: "default",
-      voice: "male_fast",
+      voice: "male_soft",
       voiceEnabled: false,
       sessions: [],
       activeSessionId: null
@@ -758,6 +754,12 @@
         const parsed = raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
         if (!["jarvis-flash", "jarvis-pro"].includes(parsed.model)) {
           parsed.model = "jarvis-flash";
+        }
+        if (!["default", "friendly", "angry", "teasing"].includes(parsed.persona)) {
+          parsed.persona = "default";
+        }
+        if (!["male_soft", "female_pro"].includes(parsed.voice)) {
+          parsed.voice = "male_soft";
         }
         return parsed;
       } catch {
@@ -976,12 +978,8 @@
         const langVoices = voices.filter(v => v.lang.toLowerCase().startsWith(state.lang === "hi" ? "hi" : "en"));
         const pool = langVoices.length ? langVoices : voices;
 
-        if (state.voice === "male_fast") {
-          utter.rate = 1.26; utter.pitch = 1.10;
-        } else if (state.voice === "male_soft") {
+        if (state.voice === "male_soft") {
           utter.rate = 1.15; utter.pitch = 0.99;
-        } else if (state.voice === "female_soft") {
-          utter.rate = 0.96; utter.pitch = 1.19;
         } else if (state.voice === "female_pro") {
           utter.rate = 1.19; utter.pitch = 1.27;
         }
