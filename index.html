@@ -597,10 +597,10 @@
         <div class="field">
           <label id="voiceLabel">आवाज़ / Voice</label>
           <div class="scroll-row" id="voiceRow">
-            <button type="button" class="pill-btn" data-voice="male_fast">Male Fast</button>
-            <button type="button" class="pill-btn" data-voice="male_soft">Male Soft</button>
-            <button type="button" class="pill-btn" data-voice="female_soft">Female Soft</button>
-            <button type="button" class="pill-btn" data-voice="female_pro">Female Pro</button>
+            <button type="button" class="pill-btn" data-voice="male_fast">Male</button>
+            <button type="button" class="pill-btn" data-voice="male_soft">Male 2.0</button>
+            <button type="button" class="pill-btn" data-voice="female_soft">Female</button>
+            <button type="button" class="pill-btn" data-voice="female_pro">Female 2.0</button>
           </div>
         </div>
 
@@ -977,13 +977,13 @@
         const pool = langVoices.length ? langVoices : voices;
 
         if (state.voice === "male_fast") {
-          utter.rate = 1.18; utter.pitch = 0.9;
+          utter.rate = 1.26; utter.pitch = 1.10;
         } else if (state.voice === "male_soft") {
-          utter.rate = 0.95; utter.pitch = 0.85;
+          utter.rate = 1.15; utter.pitch = 0.99;
         } else if (state.voice === "female_soft") {
-          utter.rate = 0.96; utter.pitch = 1.15;
+          utter.rate = 0.96; utter.pitch = 1.19;
         } else if (state.voice === "female_pro") {
-          utter.rate = 1.15; utter.pitch = 1.05;
+          utter.rate = 1.19; utter.pitch = 1.27;
         }
 
         const isFemale = state.voice.startsWith("female");
