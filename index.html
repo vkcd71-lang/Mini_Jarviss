@@ -1,5 +1,5 @@
  <!DOCTYPE html>
-<html lang="hi" data-theme="dark">
+<html lang="hi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -20,8 +20,8 @@
       --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
-    [data-theme="light"] {
-      --bg: #f6f7fb;
+    [data-theme="dark"] {
+      --bg: #ffffff;
       --surface: #ffffff;
       --surface-2: #eef1f6;
       --text: #141820;
@@ -32,6 +32,12 @@
       --danger: #dc2626;
       --incognito-bg: #f1eaff;
       --incognito-border: #7c3aed;
+    }
+
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      background: #ffffff;
+      color: #141820;
     }
 
     * {
@@ -86,23 +92,6 @@
       color: #fff;
       background: linear-gradient(135deg, #1d4ed8, #3b82f6);
       box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
-    }
-
-    .model-select {
-      width: 126px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      outline: none;
-      flex-shrink: 0;
-    }
-
-    .model-select:focus {
-      border-color: var(--accent);
     }
 
     .icon-btn {
@@ -260,7 +249,7 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: min(84vw, 320px);
+      width: min(84vw, 330px);
       background: var(--surface);
       border-right: 1px solid var(--border);
       transform: translateX(-100%);
@@ -270,27 +259,30 @@
       flex-direction: column;
       padding: 16px;
       gap: 14px;
-      touch-action: pan-y;
+      overflow: hidden;
     }
 
     aside.open {
       transform: translateX(0);
     }
 
-    .sidebar-top {
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
+      padding-right: 2px;
+      touch-action: pan-y;
     }
 
-    .sidebar-history {
-      flex: 1;
-      min-height: 0;
+    .sidebar-footer {
       display: flex;
-      flex-direction: column;
-      margin-top: auto;
-      padding-top: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .section-title {
@@ -306,12 +298,12 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      flex: 1;
+      max-height: 220px;
       overflow-y: auto;
     }
 
     .history-item {
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 9px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -319,9 +311,10 @@
       cursor: pointer;
       text-align: left;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .history-item.active {
@@ -329,36 +322,87 @@
       background: var(--accent-soft);
     }
 
-    .sidebar-footer {
+    /* Long-press Context Menu */
+    .context-menu {
+      position: fixed;
+      min-width: 148px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 5px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      z-index: 60;
       display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .new-chat-icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+    .context-menu button {
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
       color: var(--text);
-      display: grid;
-      place-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: left;
       cursor: pointer;
     }
 
-    .new-chat-icon-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+    .context-menu button:hover,
+    .context-menu button:active {
+      background: var(--surface-2);
+    }
+
+    .context-menu button.danger {
+      color: var(--danger);
+    }
+
+    /* Quick Voice Toggle Row (under Theme) */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .toggle-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-switch {
+      display: inline-flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-switch button {
+      padding: 5px 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-switch button.active {
+      background: var(--accent);
+      color: #fff;
     }
 
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .field label {
@@ -374,12 +418,33 @@
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.88rem;
-      outline: none;
     }
 
     .row-btns {
       display: flex;
       gap: 6px;
+    }
+
+    /* Horizontal swipeable row for AI Persona & Voice */
+    .scroll-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scroll-row .pill-btn {
+      flex: 0 0 auto;
+      min-width: 92px;
+      padding: 8px 10px;
+      white-space: nowrap;
     }
 
     .pill-btn {
@@ -408,55 +473,8 @@
       color: var(--text);
     }
 
-    /* Settings Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 40;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: min(100%, 420px);
-      max-height: 85dvh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
@@ -473,16 +491,6 @@
         </button>
         <div class="brand">MINI JARVIS</div>
       </div>
-      <select class="model-select" id="modelSelect" aria-label="Model">
-        <option value="jarvis-flash">JARVIS Flash</option>
-        <option value="jarvis-pro">JARVIS Pro</option>
-      </select>
-      <button class="icon-btn" id="settingsBtn" type="button" title="Settings" aria-label="Settings">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </button>
       <button class="icon-btn" id="incognitoBtn" title="Temporary Chat" aria-label="Temporary Chat">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -521,127 +529,172 @@
 
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- Minimal Sidebar: Language, Theme, Bottom Chat History, Bottom New Chat Icon -->
+  <!-- Long-press Menu for Chat History -->
+  <div class="context-menu hidden" id="historyMenu">
+    <button type="button" id="menuRenameBtn">Rename</button>
+    <button type="button" id="menuDeleteBtn" class="danger">Delete</button>
+  </div>
+
   <aside id="sidebar">
-    <div class="sidebar-top">
-      <div class="field" style="margin-bottom:0;">
-        <label id="langLabel">Language</label>
-        <div class="row-btns">
-          <button type="button" class="pill-btn" data-lang="hi">हिंदी</button>
-          <button type="button" class="pill-btn" data-lang="en">English</button>
+    <div class="sidebar-content">
+      <!-- 1. Language -> 2. Theme -> 3. Voice On/Off Toggle -->
+      <div>
+        <div class="field" style="margin-bottom: 10px;">
+          <label id="langLabel">भाषा / Language</label>
+          <div class="row-btns">
+            <button type="button" class="pill-btn" data-lang="hi">हिंदी</button>
+            <button type="button" class="pill-btn" data-lang="en">English</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 10px;">
+          <label id="themeLabel">थीम / Theme</label>
+          <div class="row-btns">
+            <button type="button" class="pill-btn" data-theme="system">System</button>
+            <button type="button" class="pill-btn" data-theme="light">Light</button>
+            <button type="button" class="pill-btn" data-theme="dark">Dark</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span class="toggle-label" id="voiceToggleLabel">वॉइस / Voice</span>
+          <div class="toggle-switch">
+            <button type="button" id="voiceOnBtn">On</button>
+            <button type="button" id="voiceOffBtn">Off</button>
+          </div>
         </div>
       </div>
 
-      <div class="field" style="margin-bottom:0;">
-        <label id="themeLabel">Theme</label>
-        <div class="row-btns">
-          <button type="button" class="pill-btn" data-theme="system">System</button>
-          <button type="button" class="pill-btn" data-theme="light">Light</button>
-          <button type="button" class="pill-btn" data-theme="dark">Dark</button>
+      <!-- 4. Chat History -->
+      <div>
+        <div class="section-title" id="historyTitle">चैट हिस्ट्री / Chat History</div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+      <!-- Settings Panel (collapsed by default or toggled via gear icon) -->
+      <div id="settingsPanel" class="hidden">
+        <div class="section-title" id="settingsTitle">सेटिंग्स / Settings</div>
+
+        <div class="field">
+          <label for="modelSelect" id="modelLabel">मॉडल / Model</label>
+          <select id="modelSelect" aria-label="Model">
+            <option value="jarvis-flash">JARVIS Flash</option>
+            <option value="jarvis-pro">JARVIS Pro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="personaLabel">एआई पर्सोना / AI Persona</label>
+          <div class="scroll-row" id="personaRow">
+            <button type="button" class="pill-btn" data-persona="default">Default</button>
+            <button type="button" class="pill-btn" data-persona="professional">Professional</button>
+            <button type="button" class="pill-btn" data-persona="friendly">Friendly</button>
+            <button type="button" class="pill-btn" data-persona="adaptive">Adaptive</button>
+            <button type="button" class="pill-btn" data-persona="teasing">Teasing</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="voiceLabel">आवाज़ / Voice</label>
+          <div class="scroll-row" id="voiceRow">
+            <button type="button" class="pill-btn" data-voice="male_fast">Male Fast</button>
+            <button type="button" class="pill-btn" data-voice="male_soft">Male Soft</button>
+            <button type="button" class="pill-btn" data-voice="female_soft">Female Soft</button>
+            <button type="button" class="pill-btn" data-voice="female_pro">Female Pro</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fontSelect" id="fontLabel">फ़ॉन्ट स्टाइल / Font Style</label>
+          <select id="fontSelect">
+            <option value="system-ui, -apple-system, sans-serif">1. Clean Sans</option>
+            <option value="Georgia, serif">2. Classic Serif</option>
+            <option value="'Courier New', monospace">3. Mono Code</option>
+            <option value="'Trebuchet MS', sans-serif">4. Rounded UI</option>
+            <option value="'Palatino Linotype', serif">5. Editorial</option>
+          </select>
+          <div class="font-preview" id="fontPreview">Mini Jarvis • नमस्ते</div>
+        </div>
+
+        <div class="field">
+          <label for="nicknameInput" id="nickLabel">निकनेम / Nickname</label>
+          <input type="text" id="nicknameInput" placeholder="Your name" />
+        </div>
+
+        <div class="field">
+          <label for="apiKeyInput" id="apiLabel">एपीआई की / API Key</label>
+          <input type="password" id="apiKeyInput" placeholder="Enter API Key..." />
         </div>
       </div>
     </div>
 
-    <div class="sidebar-history">
-      <div class="section-title" id="historyTitle">Chat History</div>
-      <div class="history-list" id="historyList"></div>
-    </div>
-
+    <!-- Bottom bar: New Chat (pencil) on left, Settings (gear) on right -->
     <div class="sidebar-footer">
-      <button type="button" class="new-chat-icon-btn" id="newChatBtn" title="New Chat" aria-label="New Chat">
+      <button class="icon-btn" id="newChatBtn" type="button" title="New Chat" aria-label="New Chat">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 20h9"></path>
           <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
         </svg>
       </button>
+
+      <button class="icon-btn" id="sidebarSettingsBtn" type="button" title="Settings" aria-label="Settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </div>
   </aside>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModalBackdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <div class="modal-header">
-        <div class="modal-title" id="settingsTitle">Settings</div>
-        <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="field">
-        <label id="personaLabel">Persona</label>
-        <div class="row-btns">
-          <button type="button" class="pill-btn" data-persona="default" id="personaDefault">Default</button>
-          <button type="button" class="pill-btn" data-persona="friendly" id="personaFriendly">Friendly</button>
-          <button type="button" class="pill-btn" data-persona="professional" id="personaProfessional">Professional</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="fontSelect" id="fontLabel">Font Style</label>
-        <select id="fontSelect">
-          <option value="system-ui, -apple-system, sans-serif">1. Clean Sans</option>
-          <option value="Georgia, serif">2. Classic Serif</option>
-          <option value="'Courier New', monospace">3. Mono Code</option>
-          <option value="'Trebuchet MS', sans-serif">4. Rounded UI</option>
-          <option value="'Palatino Linotype', serif">5. Editorial</option>
-        </select>
-        <div class="font-preview" id="fontPreview">Mini Jarvis • नमस्ते</div>
-      </div>
-
-      <div class="field">
-        <label for="nicknameInput" id="nickLabel">Nickname</label>
-        <input type="text" id="nicknameInput" placeholder="Your name" />
-      </div>
-
-      <div class="field">
-        <label for="apiKeyInput" id="apiLabel">API Key</label>
-        <input type="password" id="apiKeyInput" placeholder="Enter API Key..." />
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = "mini_jarvis_state_v6";
+    const STORAGE_KEY = "mini_jarvis_state_v7";
     const app = document.getElementById("app");
     const messagesEl = document.getElementById("messages");
     const composer = document.getElementById("composer");
     const promptInput = document.getElementById("promptInput");
     const micBtn = document.getElementById("micBtn");
     const modelSelect = document.getElementById("modelSelect");
-    const settingsBtn = document.getElementById("settingsBtn");
-    const settingsModalBackdrop = document.getElementById("settingsModalBackdrop");
-    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
     const incognitoBtn = document.getElementById("incognitoBtn");
     const menuBtn = document.getElementById("menuBtn");
     const sidebar = document.getElementById("sidebar");
     const backdrop = document.getElementById("backdrop");
     const historyList = document.getElementById("historyList");
-    const newChatBtn = document.getElementById("newChatBtn");
+    const historyMenu = document.getElementById("historyMenu");
+    const menuRenameBtn = document.getElementById("menuRenameBtn");
+    const menuDeleteBtn = document.getElementById("menuDeleteBtn");
+    const voiceOnBtn = document.getElementById("voiceOnBtn");
+    const voiceOffBtn = document.getElementById("voiceOffBtn");
     const fontSelect = document.getElementById("fontSelect");
     const fontPreview = document.getElementById("fontPreview");
     const nicknameInput = document.getElementById("nicknameInput");
     const apiKeyInput = document.getElementById("apiKeyInput");
+    const newChatBtn = document.getElementById("newChatBtn");
+    const sidebarSettingsBtn = document.getElementById("sidebarSettingsBtn");
+    const settingsPanel = document.getElementById("settingsPanel");
 
     const systemThemeMq = window.matchMedia("(prefers-color-scheme: dark)");
 
     const i18n = {
       hi: {
-        placeholder: "यहाँ संदेश लिखें...",
-        listening: "सुन रहा हूँ... बोलिए",
+        placeholder: "यहाँ संदेश लिखें / Message...",
+        listening: "सुन रहा हूँ... बोलिए / Listening...",
         newChatTitle: "New Chat",
-        history: "चैट हिस्ट्री",
-        settings: "सेटिंग्स",
-        personaLabel: "AI Persona",
-        personaDefault: "Default",
-        personaFriendly: "Friendly",
-        personaProfessional: "Professional",
-        langLabel: "भाषा (Language)",
-        themeLabel: "थीम (Theme)",
-        fontLabel: "Font Style (5)",
-        nickLabel: "Nickname",
-        nicknamePlaceholder: "आपका नाम",
-        apiLabel: "API Key",
-        apiPlaceholder: "API Key डालें...",
+        history: "चैट हिस्ट्री / Chat History",
+        settings: "सेटिंग्स / Settings",
+        modelLabel: "मॉडल / Model",
+        personaLabel: "एआई पर्सोना / AI Persona",
+        voiceLabel: "आवाज़ / Voice",
+        voiceToggleLabel: "वॉइस / Voice",
+        langLabel: "भाषा / Language",
+        themeLabel: "थीम / Theme",
+        fontLabel: "फ़ॉन्ट स्टाइल / Font Style",
+        nickLabel: "निकनेम / Nickname",
+        nicknamePlaceholder: "Your name",
+        apiLabel: "एपीआई की / API Key",
+        apiPlaceholder: "Enter API Key...",
         fontPreview: "Mini Jarvis • नमस्ते",
-        noKey: "API Key सेट नहीं है। Settings (⚙️) में जाकर API Key डालें।",
+        renamePrompt: "Edit chat name:",
+        noKey: "API Key सेट नहीं है। Menu बटन या 24–96px से स्वाइप करके Settings में API Key डालें।",
         micUnsupported: "इस ब्राउज़र में Voice Input सपोर्ट नहीं है। Chrome उपयोग करें।",
         emptyReply: "कोई उत्तर नहीं मिला।",
         netError: "नेटवर्क या API त्रुटि: "
@@ -652,39 +705,44 @@
         newChatTitle: "New Chat",
         history: "Chat History",
         settings: "Settings",
+        modelLabel: "Model",
         personaLabel: "AI Persona",
-        personaDefault: "Default",
-        personaFriendly: "Friendly",
-        personaProfessional: "Professional",
+        voiceLabel: "Voice",
+        voiceToggleLabel: "Voice",
         langLabel: "Language",
         themeLabel: "Theme",
-        fontLabel: "Font Style (5)",
+        fontLabel: "Font Style",
         nickLabel: "Nickname",
         nicknamePlaceholder: "Your name",
         apiLabel: "API Key",
         apiPlaceholder: "Enter API Key...",
         fontPreview: "Mini Jarvis • Hello",
-        noKey: "No API Key set. Open Settings (⚙️) to add your API Key.",
+        renamePrompt: "Edit chat name:",
+        noKey: "No API Key set. Open Menu or swipe from 24–96px to add your API Key in Settings.",
         micUnsupported: "Voice input is not supported in this browser. Please use Chrome.",
         emptyReply: "No response received.",
         netError: "Network or API error: "
       }
     };
 
-    const personaInstructions = {
-      default: "",
-      friendly: " Be warm, approachable, conversational, and encouraging.",
-      professional: " Be concise, structured, formal, and precise."
+    const personaPrompts = {
+      default: "Be balanced, clear, and helpful.",
+      professional: "Keep a formal, crisp, and professional tone with structured answers.",
+      friendly: "Be warm, casual, supportive, and conversational like a close friend.",
+      adaptive: "Detect the user's mood and energy from their message and adapt your tone naturally.",
+      teasing: "Be witty, playful, and lightly teasing with friendly banter while still answering accurately."
     };
 
     const defaultState = {
       lang: "hi",
       theme: "system",
-      persona: "default",
       font: "system-ui, -apple-system, sans-serif",
       nickname: "",
       apiKey: "",
       model: "jarvis-flash",
+      persona: "default",
+      voice: "male_fast",
+      voiceEnabled: false,
       sessions: [],
       activeSessionId: null
     };
@@ -692,6 +750,7 @@
     let state = loadState();
     let isIncognito = false;
     let incognitoMessages = [];
+    let selectedHistoryId = null;
 
     function loadState() {
       try {
@@ -699,9 +758,6 @@
         const parsed = raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
         if (!["jarvis-flash", "jarvis-pro"].includes(parsed.model)) {
           parsed.model = "jarvis-flash";
-        }
-        if (!["default", "friendly", "professional"].includes(parsed.persona)) {
-          parsed.persona = "default";
         }
         return parsed;
       } catch {
@@ -729,23 +785,18 @@
       }
     });
 
-    function createFreshSession() {
-      const id = "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      const session = {
-        id,
-        title: i18n[state.lang].newChatTitle,
-        messages: []
-      };
-      state.sessions.unshift(session);
-      state.activeSessionId = id;
-      saveState();
-      return session;
-    }
-
     function ensureActiveSession() {
-      const found = state.sessions.find(s => s.id === state.activeSessionId);
-      if (found) return found;
-      return createFreshSession();
+      if (!state.activeSessionId || !state.sessions.some(s => s.id === state.activeSessionId)) {
+        const id = "s_" + Date.now();
+        state.sessions.unshift({
+          id,
+          title: i18n[state.lang].newChatTitle,
+          messages: []
+        });
+        state.activeSessionId = id;
+        saveState();
+      }
+      return state.sessions.find(s => s.id === state.activeSessionId);
     }
 
     function applyUI() {
@@ -758,10 +809,10 @@
       promptInput.placeholder = isListening ? t.listening : t.placeholder;
       document.getElementById("historyTitle").textContent = t.history;
       document.getElementById("settingsTitle").textContent = t.settings;
+      document.getElementById("modelLabel").textContent = t.modelLabel;
       document.getElementById("personaLabel").textContent = t.personaLabel;
-      document.getElementById("personaDefault").textContent = t.personaDefault;
-      document.getElementById("personaFriendly").textContent = t.personaFriendly;
-      document.getElementById("personaProfessional").textContent = t.personaProfessional;
+      document.getElementById("voiceLabel").textContent = t.voiceLabel;
+      document.getElementById("voiceToggleLabel").textContent = t.voiceToggleLabel;
       document.getElementById("langLabel").textContent = t.langLabel;
       document.getElementById("themeLabel").textContent = t.themeLabel;
       document.getElementById("fontLabel").textContent = t.fontLabel;
@@ -776,14 +827,20 @@
       nicknameInput.value = state.nickname;
       apiKeyInput.value = state.apiKey;
 
+      voiceOnBtn.classList.toggle("active", Boolean(state.voiceEnabled));
+      voiceOffBtn.classList.toggle("active", !state.voiceEnabled);
+
+      document.querySelectorAll("[data-persona]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.persona === state.persona);
+      });
+      document.querySelectorAll("[data-voice]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.voice === state.voice);
+      });
       document.querySelectorAll("[data-lang]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.lang === state.lang);
       });
-      document.querySelectorAll("[data-theme]").forEach(btn => {
+      document.querySelectorAll("button[data-theme]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.theme === state.theme);
-      });
-      document.querySelectorAll("[data-persona]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.persona === state.persona);
       });
 
       app.classList.toggle("incognito", isIncognito);
@@ -793,6 +850,52 @@
       renderMessages();
     }
 
+    function openHistoryMenu(sessionId, x, y) {
+      selectedHistoryId = sessionId;
+      historyMenu.classList.remove("hidden");
+      const menuRect = historyMenu.getBoundingClientRect();
+      const left = Math.min(x, window.innerWidth - menuRect.width - 12);
+      const top = Math.min(y, window.innerHeight - menuRect.height - 12);
+      historyMenu.style.left = Math.max(8, left) + "px";
+      historyMenu.style.top = Math.max(8, top) + "px";
+    }
+
+    function closeHistoryMenu() {
+      historyMenu.classList.add("hidden");
+      selectedHistoryId = null;
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!historyMenu.classList.contains("hidden") && !historyMenu.contains(e.target)) {
+        closeHistoryMenu();
+      }
+    });
+
+    menuRenameBtn.addEventListener("click", () => {
+      const session = state.sessions.find(s => s.id === selectedHistoryId);
+      closeHistoryMenu();
+      if (!session) return;
+      const newName = prompt(i18n[state.lang].renamePrompt, session.title);
+      if (newName && newName.trim()) {
+        session.title = newName.trim().slice(0, 48);
+        saveState();
+        renderHistory();
+      }
+    });
+
+    menuDeleteBtn.addEventListener("click", () => {
+      const idToDelete = selectedHistoryId;
+      closeHistoryMenu();
+      if (!idToDelete) return;
+      state.sessions = state.sessions.filter(s => s.id !== idToDelete);
+      if (state.activeSessionId === idToDelete) {
+        state.activeSessionId = state.sessions.length ? state.sessions[0].id : null;
+      }
+      ensureActiveSession();
+      saveState();
+      applyUI();
+    });
+
     function renderHistory() {
       historyList.innerHTML = "";
       state.sessions
@@ -800,16 +903,52 @@
         .forEach(s => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "history-item" + (!isIncognito && s.id === state.activeSessionId ? " active" : "");
+          btn.className = "history-item" + (s.id === state.activeSessionId && !isIncognito ? " active" : "");
           btn.textContent = s.title;
-          btn.onclick = () => {
+
+          let pressTimer = null;
+          let longPressTriggered = false;
+
+          btn.addEventListener("touchstart", (e) => {
+            longPressTriggered = false;
+            const touch = e.touches[0];
+            pressTimer = setTimeout(() => {
+              longPressTriggered = true;
+              openHistoryMenu(s.id, touch.clientX, touch.clientY);
+            }, 480);
+          }, { passive: true });
+
+          btn.addEventListener("touchmove", () => {
+            if (pressTimer) clearTimeout(pressTimer);
+          }, { passive: true });
+
+          btn.addEventListener("touchend", () => {
+            if (pressTimer) clearTimeout(pressTimer);
+          });
+
+          btn.addEventListener("touchcancel", () => {
+            if (pressTimer) clearTimeout(pressTimer);
+          });
+
+          btn.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            openHistoryMenu(s.id, e.clientX, e.clientY);
+          });
+
+          btn.addEventListener("click", () => {
+            if (longPressTriggered) {
+              longPressTriggered = false;
+              return;
+            }
+            closeHistoryMenu();
             isIncognito = false;
             incognitoMessages = [];
             state.activeSessionId = s.id;
             saveState();
             closeSidebar();
             applyUI();
-          };
+          });
+
           historyList.appendChild(btn);
         });
     }
@@ -824,6 +963,63 @@
         messagesEl.appendChild(div);
       });
       messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    /* Text-to-Speech (only speaks when voiceEnabled is ON) */
+    function speakText(text) {
+      if (!state.voiceEnabled || !("speechSynthesis" in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+        const voices = window.speechSynthesis.getVoices();
+        const langVoices = voices.filter(v => v.lang.toLowerCase().startsWith(state.lang === "hi" ? "hi" : "en"));
+        const pool = langVoices.length ? langVoices : voices;
+
+        if (state.voice === "male_fast") {
+          utter.rate = 1.18; utter.pitch = 0.9;
+        } else if (state.voice === "male_soft") {
+          utter.rate = 0.95; utter.pitch = 0.85;
+        } else if (state.voice === "female_soft") {
+          utter.rate = 0.96; utter.pitch = 1.15;
+        } else if (state.voice === "female_pro") {
+          utter.rate = 1.15; utter.pitch = 1.05;
+        }
+
+        const isFemale = state.voice.startsWith("female");
+        const matched = pool.find(v => isFemale ? /female|woman|heera|kalpana|swara|zira|aria/i.test(v.name) : /male|man|ravi|prabhat|madhur|david|mark/i.test(v.name));
+        if (matched) utter.voice = matched;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    /* Stream text visually while speaking simultaneously */
+    function typeReplyAndSpeak(fullText, targetList) {
+      if (state.voiceEnabled) {
+        speakText(fullText);
+      }
+      const msgObj = { role: "bot", text: "" };
+      targetList.push(msgObj);
+
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      messagesEl.appendChild(div);
+
+      let index = 0;
+      const step = Math.max(1, Math.ceil(fullText.length / 60));
+      const timer = setInterval(() => {
+        index += step;
+        const slice = fullText.slice(0, index);
+        msgObj.text = slice;
+        div.textContent = slice;
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        if (index >= fullText.length) {
+          clearInterval(timer);
+          msgObj.text = fullText;
+          div.textContent = fullText;
+          saveState();
+        }
+      }, 22);
     }
 
     /* Voice-to-Text */
@@ -889,10 +1085,52 @@
     newChatBtn.addEventListener("click", () => {
       isIncognito = false;
       incognitoMessages = [];
-      createFreshSession();
+      const id = "s_" + Date.now();
+      state.sessions.unshift({
+        id,
+        title: i18n[state.lang].newChatTitle,
+        messages: []
+      });
+      state.activeSessionId = id;
+      saveState();
       closeSidebar();
       applyUI();
-      promptInput.focus();
+    });
+
+    sidebarSettingsBtn.addEventListener("click", () => {
+      const isHidden = settingsPanel.classList.toggle("hidden");
+      sidebarSettingsBtn.classList.toggle("active", !isHidden);
+    });
+
+    voiceOnBtn.addEventListener("click", () => {
+      state.voiceEnabled = true;
+      saveState();
+      applyUI();
+    });
+
+    voiceOffBtn.addEventListener("click", () => {
+      state.voiceEnabled = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      saveState();
+      applyUI();
+    });
+
+    document.querySelectorAll("[data-persona]").forEach(btn => {
+      btn.onclick = () => {
+        state.persona = btn.dataset.persona;
+        saveState();
+        applyUI();
+      };
+    });
+
+    document.querySelectorAll("[data-voice]").forEach(btn => {
+      btn.onclick = () => {
+        state.voice = btn.dataset.voice;
+        saveState();
+        applyUI();
+      };
     });
 
     document.querySelectorAll("[data-lang]").forEach(btn => {
@@ -903,17 +1141,9 @@
       };
     });
 
-    document.querySelectorAll("[data-theme]").forEach(btn => {
+    document.querySelectorAll("button[data-theme]").forEach(btn => {
       btn.onclick = () => {
         state.theme = btn.dataset.theme;
-        saveState();
-        applyUI();
-      };
-    });
-
-    document.querySelectorAll("[data-persona]").forEach(btn => {
-      btn.onclick = () => {
-        state.persona = btn.dataset.persona;
         saveState();
         applyUI();
       };
@@ -948,26 +1178,11 @@
     function closeSidebar() {
       sidebar.classList.remove("open");
       backdrop.classList.remove("open");
-    }
-
-    function openSettings() {
-      closeSidebar();
-      settingsModalBackdrop.classList.add("open");
-      settingsModalBackdrop.setAttribute("aria-hidden", "false");
-    }
-
-    function closeSettings() {
-      settingsModalBackdrop.classList.remove("open");
-      settingsModalBackdrop.setAttribute("aria-hidden", "true");
+      closeHistoryMenu();
     }
 
     menuBtn.addEventListener("click", openSidebar);
     backdrop.addEventListener("click", closeSidebar);
-    settingsBtn.addEventListener("click", openSettings);
-    closeSettingsBtn.addEventListener("click", closeSettings);
-    settingsModalBackdrop.addEventListener("click", e => {
-      if (e.target === settingsModalBackdrop) closeSettings();
-    });
 
     let touchStartX = 0;
     let touchStartY = 0;
@@ -984,6 +1199,10 @@
       const dy = t.clientY - touchStartY;
       if (Math.abs(dy) > 70) return;
 
+      // Ignore swipes inside horizontal scroll rows
+      if (e.target && e.target.closest && e.target.closest(".scroll-row")) return;
+
+      // 0-24px को सिस्टम बैक के लिए छोड़ें; 24px से 96px के बीच दाईं ओर स्वाइप पर साइडबार खोलें
       if (!sidebar.classList.contains("open") && touchStartX >= 24 && touchStartX <= 96 && dx > 65) {
         openSidebar();
       } else if (sidebar.classList.contains("open") && dx < -65) {
@@ -1024,11 +1243,9 @@
 
       const apiModel = state.model === "jarvis-pro" ? "gemini-3.5-flash-lite" : "gemini-3.5-flash-lite";
       const nickNote = state.nickname ? ` The user's nickname is ${state.nickname}.` : "";
-      const personaNote = personaInstructions[state.persona] || "";
+      const personaNote = ` Persona mode: ${state.persona}. ${personaPrompts[state.persona] || personaPrompts.default}`;
       const langNote =
-        state.lang === "hi"
-          ? " You are Mini Jarvis. Reply naturally in Hindi or Hinglish matching the user's message style. Never mention Google or Gemini."
-          : " You are Mini Jarvis. Reply clearly in English unless the user explicitly writes in Hindi or Hinglish. Never mention Google or Gemini.";
+        " You are Mini Jarvis. Always reply naturally in Hinglish or Hindi by default, regardless of UI language settings. Switch to English ONLY if the user explicitly asks or commands you to reply in English. Never mention Google or Gemini.";
 
       try {
         const res = await fetch(
@@ -1038,7 +1255,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               systemInstruction: {
-                parts: [{ text: "You are a helpful AI assistant named Mini Jarvis." + personaNote + nickNote + langNote }]
+                parts: [{ text: "You are a helpful AI assistant named Mini Jarvis." + nickNote + personaNote + langNote }]
               },
               contents: [{ parts: [{ text }] }]
             })
@@ -1049,19 +1266,18 @@
           data?.candidates?.[0]?.content?.parts?.[0]?.text ||
           data?.error?.message ||
           t.emptyReply;
-        targetList.push({ role: "bot", text: reply });
+        typeReplyAndSpeak(reply, targetList);
       } catch (err) {
         targetList.push({ role: "bot", text: t.netError + err.message });
+        saveState();
+        renderMessages();
       }
-
-      saveState();
-      renderMessages();
     });
 
-    // Always open on a fresh chat while keeping previous sessions in localStorage
-    createFreshSession();
+    ensureActiveSession();
     applyUI();
   </script>
 </body>
 </html>
+
 
