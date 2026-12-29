@@ -2547,7 +2547,17 @@
 
 
 
-    ensureActiveSession();
+    (function startFreshOnOpen() {
+  const active = state.sessions.find(s => s.id === state.activeSessionId);
+  if (active && active.messages.length === 0) {
+    return;
+  }
+  const id = "s_" + Date.now();
+  state.sessions.unshift({ id, title: i18n[state.lang].newChatTitle, messages: [] });
+  state.activeSessionId = id;
+  saveState();
+})();
+
 
     applyUI();
 
