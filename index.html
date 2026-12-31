@@ -1291,6 +1291,36 @@
 
   <script>
 
+function buildGeminiContents(messages, limit = 8) {
+  const recent = (Array.isArray(messages) ? messages : [])
+    .filter(m => m && typeof m.text === "string" && m.text.trim() !== "" && !m.isError)
+    .slice(-limit);
+
+  const contents = recent.map(m => ({
+    role: m.role === "user" || m.sender === "user" ? "user" : "model",
+    parts: [{ text: m.text }]
+  }));
+
+  // लगातार एक ही role आए तो मर्ज करें ताकि API को क्रम सही मिले
+  const merged = [];
+  for (const item of contents) {
+    const prev = merged[merged.length - 1];
+    if (prev && prev.role === item.role) {
+      prev.parts[0].text += "\n" + item.parts[0].text;
+    } else {
+      merged.push(item);
+    }
+  }
+
+  // Gemini में पहली एंट्री 'user' होनी चाहिए
+  while (merged.length > 0 && merged[0].role !== "user") {
+    merged.shift();
+  }
+
+  return merged;
+}
+
+
     const STORAGE_KEY = "mini_jarvis_state_v7";
 
     const app = document.getElementById("app");
