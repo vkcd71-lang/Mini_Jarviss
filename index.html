@@ -2522,34 +2522,35 @@ function buildGeminiContents(messages, limit = 8) {
         " You are Mini Jarvis. Always reply naturally in Hinglish or Hindi by default, regardless of UI language settings. Switch to English ONLY if the user explicitly asks or commands you to reply in English. Never mention Google or Gemini.";
 
 
+  const contents = (targetList || [])
+  .filter((m) => m && typeof m.text === "string" && m.text.trim())
+  .slice(-20)
+  .map((m) => ({
+    role: m.role === "bot" || m.role === "assistant" ? "model" : "user",
+    parts: [{ text: m.text.trim() }]
+  }));
 
-      try {
+const lastMsg = contents[contents.length - 1];
+if (typeof text === "string" && text.trim()) {
+  const cleanText = text.trim();
+  if (!lastMsg || lastMsg.role !== "user" || lastMsg.parts[0]?.text !== cleanText) {
+    contents.push({ role: "user", parts: [{ text: cleanText }] });
+  }
+}
 
-        const res = await fetch(
+const memoryNote =
+  typeof memoryContext === "string" && memoryContext.trim()
+    ? "\nMemory: " + memoryContext.trim()
+    : "";
 
-          `https://generativelanguage.googleapis.com/v1beta/models/${apiModel}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+const systemText =
+  "You are a helpful AI assistant named Mini Jarvis." +
+  (typeof nickNote !== "undefined" ? nickNote : "") +
+  (typeof personaNote !== "undefined" ? personaNote : "") +
+  (typeof langNote !== "undefined" ? langNote : "") +
+  memoryNote +
+  " Check the recent conversation first: if the new question connects to a recent reply or asks for more, continue and expand on that context; if it is a new topic or concept, answer fresh without forcing old context.";
 
-          {
-
-            method: "POST",
-
-            headers: { "Content-Type": "application/json" },
-
-            body: JSON.stringify({
-
-              systemInstruction: {
-
-                parts: [{ text: "You are a helpful AI assistant named Mini Jarvis." + nickNote + personaNote + langNote }]
-
-              },
-
-              contents: [{ parts: [{ text }] }]
-
-            })
-
-          }
-
-        );
 
         const data = await res.json();
 
