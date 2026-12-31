@@ -1077,7 +1077,7 @@
 
     <div class="sidebar-content">
 
-      <!-- 1. Language -> 2. Theme -> 3. Voice On/Off Toggle -->
+      <!-- 1. Language -> 2. Theme -> 3. Voice On/Off Toggle -> 4. Model-->
 
       <div>
 
@@ -1128,12 +1128,27 @@
           </div>
 
         </div>
+        
 
       </div>
 
+      <div class="field">
+
+          <label for="modelSelect" id="modelLabel">मॉडल / Model</label>
+
+          <select id="modelSelect" aria-label="Model">
+
+            <option value="jarvis-flash">JARVIS Flash</option>
+
+            <option value="jarvis-pro">JARVIS Pro</option>
+
+          </select>
+
+      </div>
+      
 
 
-      <!-- 4. Chat History -->
+      <!-- 5. Chat History -->
 
       <div>
 
@@ -1152,22 +1167,7 @@
         <div class="section-title" id="settingsTitle">सेटिंग्स / Settings</div>
 
 
-
-        <div class="field">
-
-          <label for="modelSelect" id="modelLabel">मॉडल / Model</label>
-
-          <select id="modelSelect" aria-label="Model">
-
-            <option value="jarvis-flash">JARVIS Flash</option>
-
-            <option value="jarvis-pro">JARVIS Pro</option>
-
-          </select>
-
-        </div>
-
-
+        
 
         <div class="field">
 
@@ -1463,7 +1463,7 @@ function buildGeminiContents(messages, limit = 8) {
 
         renamePrompt: "Edit chat name:",
 
-        noKey: "Sir! No API Key set. Open Setting for add your API Key.",
+        noKey: "Sir/Mam! No API Key set. Open Setting for add your API Key.",
 
         micUnsupported: "Voice input is not supported in this browser. Please use Chrome.",
 
@@ -1481,11 +1481,11 @@ function buildGeminiContents(messages, limit = 8) {
 
       default: "Be balanced like Intelligent Person, clear, and helpful.",
 
-      friendly: "Be warm, casual, supportive, and conversational like a brother or close friend.",
+      friendly: "Be warm, casual, supportive, and conversational like a family-person or close friend.",
 
-      angry: "Be aggressively irritated and dismissive. Give sharp, sarcastic refusals, tell the user to figure things out themselves, and mock silly questions. Vary your responses every time—no repetitive phrases. Reply true answer",
+      angry: "Be aggressively irritated and dismissive. Give sharp, sarcastic refusals, tell the user to figure things out themselves, and mock silly questions. Vary your responses every time—no repetitive phrases. Reply true answer without using adult words",
 
-      teasing: "Be witty, playful, and Hard teasing smartly in different styles with friendly banter while still answering accurately according to the question."
+      teasing: "Be witty, playful, and Hard teasing smartly in different styles with friendly banter while still answering accurately without dragging long or according to the question."
 
     };
 
