@@ -2551,6 +2551,19 @@ const systemText =
   memoryNote +
   " Check the recent conversation first: if the new question connects to a recent reply or asks for more, continue and expand on that context; if it is a new topic or concept, answer fresh without forcing old context.";
 
+            try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${apiModel}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemText }] },
+              contents
+            })
+          }
+        );
+              
 
         const data = await res.json();
 
